@@ -116,3 +116,4 @@ class _SplashScreenState extends State<SplashScreen> {
 }
 
 // Fix: added missing admin case in _goToRole() for correct splash routing
+// Fix: added missing admin case in _goToRole() for correct splash routing
