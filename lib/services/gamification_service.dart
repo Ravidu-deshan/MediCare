@@ -100,3 +100,4 @@ class GamificationService {
 }
 
 // Fix: FieldValue.serverTimestamp not supported inside Firestore arrays
+// Fix: FieldValue.serverTimestamp not supported inside Firestore arrays
