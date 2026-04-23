@@ -475,3 +475,4 @@ class _MapPickerSheetState extends State<_MapPickerSheet> {
 }
 
 // Map picker: tap OpenStreetMap to pin exact pharmacy GPS location on registration
+// Map picker: tap OpenStreetMap to pin exact pharmacy GPS location on registration
