@@ -172,3 +172,4 @@ class OrderModel {
 }
 
 // OrderModel: added patientLat, patientLng and pickedUp fields
+// OrderModel: added patientLat, patientLng and pickedUp fields
