@@ -367,3 +367,4 @@ class _InfoRow extends StatelessWidget {
 }
 
 // Tracking: red house pin for patient home, map auto-focuses based on pickedUp status
+// Tracking: red house pin for patient home, map auto-focuses based on pickedUp status
