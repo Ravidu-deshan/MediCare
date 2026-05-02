@@ -393,3 +393,5 @@ class FirestoreService {
 // assignDeliveryAgent: fetches and embeds pharmacyLat and pharmacyLng into order
 // Fix: replaced MapEntry type mismatch with direct data cast in assignDeliveryAgent
 // assignDeliveryAgent: fetches and embeds pharmacyLat and pharmacyLng into order
+
+// Fix: replaced MapEntry type mismatch with direct data cast in assignDeliveryAgent
