@@ -529,3 +529,5 @@ String? _requiredValidator(String? v) =>
 
 // GPS auto-detect: saves homeLatitude and homeLongitude, address optional when GPS set
 // GPS auto-detect: saves homeLatitude and homeLongitude, address optional when GPS set
+
+// OTP phone verification removed - will re-enable in a future release
