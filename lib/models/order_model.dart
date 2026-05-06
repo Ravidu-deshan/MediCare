@@ -173,3 +173,5 @@ class OrderModel {
 
 // OrderModel: added patientLat, patientLng and pickedUp fields
 // OrderModel: added patientLat, patientLng and pickedUp fields
+
+// homeAddress is optional when homeLatitude and homeLongitude are present
