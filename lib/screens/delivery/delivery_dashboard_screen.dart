@@ -1001,3 +1001,5 @@ class _ActiveDeliveryCardState extends State<_ActiveDeliveryCard> {
 // GPS live tracking - Geolocator position stream, updates every 10 metres
 
 // Two-stage delivery: Stage 1 pharmacy pickup, Stage 2 patient GPS dropoff
+
+// Navigation: GPS coords open Google Maps turn-by-turn, address falls back to search
