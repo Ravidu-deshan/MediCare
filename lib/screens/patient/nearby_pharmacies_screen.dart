@@ -547,3 +547,5 @@ class _BottomOrderPanel extends StatelessWidget {
 
 // Order placement: reads homeLatitude and homeLongitude from Firestore profile and embeds in order
 // Order placement: reads homeLatitude and homeLongitude and embeds in order
+
+// Multi-image upload: base64 data-URL encoding, no Firebase Storage needed
