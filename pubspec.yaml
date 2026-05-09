@@ -1,0 +1,56 @@
+name: medicare_app
+description: "MediCare - Medicine Reminder and Delivery System"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.3
+  firebase_storage: ^12.3.2
+  firebase_messaging: ^15.1.3
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  geolocator: ^13.0.1
+  flutter_local_notifications: ^17.2.2
+  timezone: ^0.9.4
+  flutter_timezone: ^3.0.0
+  image_picker: ^1.1.2
+  permission_handler: ^11.3.1
+  intl: ^0.19.0
+  uuid: ^4.5.0
+  http: ^1.2.2
+  cupertino_icons: ^1.0.8
+  cached_network_image: ^3.4.1
+  shared_preferences: ^2.3.3
+  provider: ^6.1.2
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.12
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/app_icon.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/translations/
+    - assets/images/
+
+# flutter_map, latlong2, geolocator - location feature dependencies added Apr 22
+# flutter_map, latlong2, geolocator - location feature dependencies added Apr 22

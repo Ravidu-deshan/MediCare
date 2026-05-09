@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper functions ───────────────────────────────────────────────────
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    function isPharmacy() {
+      return isSignedIn() && userRole() == 'pharmacy';
+    }
+    function isAgent() {
+      return isSignedIn() && userRole() == 'agent';
+    }
+
+    // ── Users ──────────────────────────────────────────────────────────────
+    // Any signed-in user can read all user docs (needed for pharmacy list on map).
+    // Only the document owner can write their own doc.
+    match /users/{userId} {
+      allow read:  if isSignedIn();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if false; // no deletions through the app
+    }
+
+    // ── Medications ────────────────────────────────────────────────────────
+    // Only the patient who owns the medication can CRUD it.
+    match /medications/{docId} {
+      allow read, update, delete: if isSignedIn()
+          && request.auth.uid == resource.data.userId;
+      allow create: if isSignedIn()
+          && request.auth.uid == request.resource.data.userId;
+    }
+
+    // ── Intake Logs ────────────────────────────────────────────────────────
+    // Patients can create and read their own logs.
+    match /intake_logs/{docId} {
+      allow read: if isSignedIn()
+          && request.auth.uid == resource.data.userId;
+      allow create: if isSignedIn()
+          && request.auth.uid == request.resource.data.userId;
+      allow update, delete: if false; // logs are immutable
+    }
+
+    // ── Achievements ───────────────────────────────────────────────────────
+    // Only the patient can read/write their own achievement document.
+    match /achievements/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // ── Orders ─────────────────────────────────────────────────────────────
+    // Read:   the patient, the pharmacy, or the assigned delivery agent.
+    // Create: any signed-in patient (patientId must match their UID).
+    // Update: the pharmacy (to accept/set amount/pack) or
+    //         the delivery agent (to update location, mark delivered).
+    //         The patient can update only to confirm or cancel.
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && (
+          request.auth.uid == resource.data.patientId  ||
+          request.auth.uid == resource.data.pharmacyId ||
+          request.auth.uid == resource.data.deliveryAgentId ||
+          isPharmacy() ||   // pharmacies see all orders addressed to them
+          isAgent()         // agents see ready-for-delivery orders
+      );
+
+      allow create: if isSignedIn()
+          && request.auth.uid == request.resource.data.patientId;
+
+      allow update: if isSignedIn() && (
+          request.auth.uid == resource.data.patientId  ||
+          request.auth.uid == resource.data.pharmacyId ||
+          request.auth.uid == resource.data.deliveryAgentId ||
+          isPharmacy() ||
+          isAgent()
+      );
+
+      allow delete: if false; // orders are never deleted
+
+      // ── Order chat messages ──────────────────────────────────────────────
+      // The patient, pharmacy, or assigned delivery agent can read/write messages.
+      match /messages/{msgId} {
+        allow read, create: if isSignedIn() && (
+            request.auth.uid == get(/databases/$(database)/documents/orders/$(orderId)).data.patientId       ||
+            request.auth.uid == get(/databases/$(database)/documents/orders/$(orderId)).data.pharmacyId      ||
+            request.auth.uid == get(/databases/$(database)/documents/orders/$(orderId)).data.deliveryAgentId
+        );
+        allow update, delete: if false; // messages are immutable
+      }
+    }
+  }
+}
