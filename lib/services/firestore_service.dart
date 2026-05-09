@@ -395,3 +395,5 @@ class FirestoreService {
 // assignDeliveryAgent: fetches and embeds pharmacyLat and pharmacyLng into order
 
 // Fix: replaced MapEntry type mismatch with direct data cast in assignDeliveryAgent
+
+// Ratings: submitRating, hasRating, getPharmacyRatingStats - post-delivery review system
